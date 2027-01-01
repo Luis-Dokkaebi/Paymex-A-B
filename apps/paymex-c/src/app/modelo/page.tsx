@@ -1,24 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Review } from "@/components/Review";
+import { Equations, Models, Tag } from "@/components/Model";
 import { Info, Origin } from "@/components/Source";
-import { MODELS, PLATFORM, type State } from "@/lib/science";
+import { PLATFORM } from "@/lib/science";
 import { evidence } from "@/lib/server/evidence";
 import { fmt, pct } from "@/shared/quant/format";
 
 export const metadata: Metadata = { title: "Hipótesis, tesis y modelo" };
 export const dynamic = "force-static";
-
-const TONE: Record<State, string | undefined> = { Probado: "good", Prototipo: undefined, "Investigación": "warn", Pendiente: "warn" };
-const Tag = ({ s }: { s: State }) => <span className="tag" data-tone={TONE[s]}>{s}</span>;
-
-const EQ: [string, string, string][] = [
-  ["Estado del sistema", "xₜ = (Sₜ, σₜ, rₜ, qₜ, Lₜ, Cₜ, τₜ, zₜ)", "Tipo de cambio, volatilidad, tasas, liquidez, exposición, contraparte, tiempo restante y régimen."],
-  ["Utilidad de cada jugador", "Uᵢ(aᵢ, a₋ᵢ; xₜ)", "Cliente, proveedor, contraparte, mercado y plataforma. Hoy se modelan cliente y proveedor."],
-  ["Equilibrio de Nash", "Uᵢ(a*ᵢ, a*₋ᵢ) ≥ Uᵢ(aᵢ, a*₋ᵢ)", "Nadie gana si cambia solo. Puede haber varios equilibrios o ninguno puro."],
-  ["Cartera de coberturas", "min_w CVaRₐ(L(w)) + λ·Costo(w) + γ·Contraparte(w)", "Sujeto a exposición, liquidez, colateral, elegibilidad, plazo y presupuesto. La versión actual compara instrumentos de uno en uno y no incluye riesgo de contraparte."],
-  ["Paridad cubierta", "F ≈ S · (1 + r_dom·T) / (1 + r_ext·T)", "Relación teórica entre spot, forward y tasas. No elimina spreads, controles ni riesgo de contraparte."],
-];
 
 export default function Page() {
   const e = evidence();
@@ -55,23 +45,13 @@ export default function Page() {
 
       <section className="wrap mt-24" aria-labelledby="modelos">
         <h2 id="modelos" className="h2">Cada modelo, para qué sirve y qué le falta</h2>
-        <ul className="mt-8 border-t" style={{ borderColor: "var(--strong)" }}>
-          {MODELS.map((m) => (
-            <li key={m.name} className="border-b" style={{ borderColor: "var(--line)" }}>
-              <details>
-                <summary className="grid items-baseline gap-x-6 gap-y-1 py-4 md:grid-cols-[17rem_minmax(0,1fr)_8rem]"><b className="text-lg font-semibold">{m.name}</b><span style={{ color: "var(--mut)" }}>{m.does}</span><span><Tag s={m.state} /></span></summary>
-                <dl className="grid gap-x-8 gap-y-3 pb-5 sm:grid-cols-3 md:pl-[18.5rem]">{([["Entra", m.inputs], ["Sale", m.output], ["Límite", m.limit]] as const).map(([a, b]) => <div key={a}><dt className="text-sm font-semibold">{a}</dt><dd className="text-[0.9375rem]">{b}</dd></div>)}</dl>
-              </details>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm" style={{ color: "var(--mut)" }}>Toca un modelo para ver entradas, salidas y límites. «Probado» significa con pruebas automáticas en código, no validado con datos de mercado.</p>
+        <Models />
       </section>
 
       <section className="mt-24 py-16" style={{ background: "var(--sunken)" }} aria-labelledby="ecuaciones">
         <div className="wrap">
           <h2 id="ecuaciones" className="h2">Las ecuaciones</h2>
-          <dl className="mt-8 border-t" style={{ borderColor: "var(--strong)" }}>{EQ.map(([a, f, d]) => <div key={a} className="grid gap-x-10 gap-y-2 border-b py-5 lg:grid-cols-[14rem_minmax(0,1fr)_minmax(0,1fr)]" style={{ borderColor: "var(--strong)" }}><dt className="font-semibold">{a}</dt><dd className="num text-[1.0625rem] break-words">{f}</dd><dd style={{ color: "var(--mut)" }}>{d}</dd></div>)}</dl>
+          <Equations />
           <p className="mt-5 max-w-[76ch] text-sm" style={{ color: "var(--mut)" }}>Los pesos, la calibración y las reglas de selección no se publican. Los supuestos, costos, límites y riesgos que afectan a un cliente sí se le muestran antes de contratar.</p>
         </div>
       </section>

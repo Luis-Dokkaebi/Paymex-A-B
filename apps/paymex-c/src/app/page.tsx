@@ -1,37 +1,33 @@
 import Link from "next/link";
 import { Exposure } from "@/components/Exposure";
 import { Origin } from "@/components/Source";
+import { Strategy } from "@/components/Strategy";
 import { GAPS, monthlyAverage, REPORTED } from "@/lib/metrics";
 import { fmt } from "@/shared/quant/format";
-
-const ROLES = [
-  ["Mide, compara y da seguimiento", "Pay Mex", "Simulación disponible"],
-  ["Cotiza y pone el precio", "Proveedor habilitado", "Ninguno conectado"],
-  ["Contrata", "Tú, con el proveedor", "No disponible"],
-  ["Ejecuta y, si aplica, custodia", "Proveedor habilitado", "No disponible"],
-  ["Asume el riesgo que cubriste", "Proveedor, según contrato", "No disponible"],
-  ["Asume lo que no cubriste", "Tú", "Siempre"],
-];
 
 const big = "h2 max-w-[22ch]";
 
 export default function Page() {
   return (
     <>
-      <section className="wrap pt-12 lg:pt-20" aria-labelledby="titulo">
-        <h1 id="titulo" className="wide max-w-[17ch] text-[clamp(2.3rem,6.4vw,5rem)] font-semibold leading-[1]">Vendiste bien. El dólar se comió tu margen.</h1>
-        <p className="mt-7 max-w-[56ch] text-xl leading-relaxed sm:text-2xl sm:leading-[1.5]">
+      <section className="wrap pt-9 lg:pt-16" aria-labelledby="titulo">
+        <h1 id="titulo" className="wide max-w-[18ch] text-[clamp(1.9rem,5.4vw,4.2rem)] font-semibold leading-[1.04]">Por qué un motor de riesgo cambiario</h1>
+        <p className="mt-6 max-w-[44ch] text-[clamp(1.3rem,2.7vw,2.1rem)] font-semibold leading-[1.38]">
           Gerry, uno de los grandes beneficios de desarrollar un motor de riesgo cambiario dentro de Pay Mex Safe es que podemos convertir la volatilidad del tipo de cambio en un riesgo medible, cuantificable y gestionable.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/fx-shield" className="btn">Analizar exposición</Link>
-          <Link href="#problema" className="btn btn-2">Ver el problema</Link>
+          <Link href="/fx-shield" className="btn">Simular una operación</Link>
+          <a href="https://paymex-a.vercel.app" className="btn btn-2">Ver el motor</a>
         </div>
+        <p className="mt-4 text-sm" style={{ color: "var(--mut)" }}>Hoy ambos son simulación. Todavía no hay un proveedor financiero conectado.</p>
       </section>
+
+      <Strategy />
 
       <section id="problema" className="wrap mt-24 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="t-problema">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 id="t-problema" className={big}>Nadie lo llama pérdida. Le dicen “así estuvo el dólar”.</h2>
+          <h2 id="t-problema" className={big}>Vendiste bien. El dólar se comió tu margen.</h2>
+          <p className="mt-5 text-xl font-semibold leading-snug">Nadie lo llama pérdida. Le dicen “así estuvo el dólar”.</p>
           <p className="mt-6 text-lg leading-relaxed">Hoy muchos importadores y exportadores absorben pérdidas cambiarias durante los 30, 60 o 90 días que esperan recibir o liquidar sus operaciones.</p>
           <p className="mt-4 text-lg leading-relaxed">Nuestro motor permitiría anticipar escenarios, calcular pérdidas potenciales, evaluar probabilidades y comparar estrategias de cobertura mediante teoría de juegos, modelos estocásticos y optimización cuantitativa.</p>
           <details className="panel mt-7 p-5">
@@ -59,22 +55,6 @@ export default function Page() {
         <div className="grid gap-x-14 gap-y-8 lg:grid-cols-2">
           <h2 id="t-negocio" className={big}>El negocio no necesita un banco adentro</h2>
           <p className="text-lg leading-relaxed">Esto nos permite ofrecer protección cambiaria a través de proveedores financieros habilitados, sin necesitar una tesorería propia en la primera etapa. Además, podemos generar ingresos mediante servicios de análisis, gestión de exposición y coordinación de coberturas.</p>
-        </div>
-        <div className="scroll-x mt-10" tabIndex={0} role="region" aria-label="Quién hace qué">
-          <table className="tbl">
-            <thead><tr><th className="max-sm:px-1.5">Función</th><th className="max-sm:px-1.5">Quién</th><th className="max-sm:px-1.5">Hoy</th></tr></thead>
-            <tbody>{ROLES.map(([a, b, c]) => <tr key={a}><th scope="row" className="font-semibold max-sm:px-1.5">{a}</th><td className="max-sm:px-1.5">{b}</td><td className="max-sm:px-1.5" style={{ color: "var(--mut)" }}>{c}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <div className="mt-14 grid gap-x-14 gap-y-8 lg:grid-cols-2">
-          <div>
-            <h3 className="text-2xl font-semibold">Primero el cerebro</h3>
-            <p className="mt-3 text-lg leading-relaxed">La decisión de quitar la tesorería propia no reduce la ambición cuantitativa; ordena la secuencia de construcción. El dinero va a medir exposición, comparar rutas y coordinar proveedores, no a inmovilizar reservas ni a absorber las pérdidas de los clientes.</p>
-          </div>
-          <div>
-            <h3 className="text-2xl font-semibold">Después, tal vez, la tesorería</h3>
-            <p className="mt-3 text-lg leading-relaxed">Solo cuando haya escala, demanda comprobada, capital dedicado y estructura regulatoria. Sería un módulo aparte, financiado por una ronda o vehículo separado. Hoy no existe.</p>
-          </div>
         </div>
       </section>
 
