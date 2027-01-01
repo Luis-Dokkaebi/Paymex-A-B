@@ -1,0 +1,30 @@
+import type { VentureData } from "@/shared/ui/VentureN4";
+
+/** Entrada 21A para el mapa venture-n4. Cifras económicas: simulación editable dentro del componente. */
+export const VENTURE: VentureData = {
+  id: "21A", key: "medallion-latam", nombre: "Medallion LATAM", marca: "Hedging Engine", capa: "BITINVESTMENT", enterprise: true,
+  cat: "Motor cuantitativo de cobertura", repo: "Paymex-A-B", rama: "claude/adoring-ride-6c629o", urls: ["https://paymex-a.vercel.app"],
+  tagline: "Mide la exposición, compara coberturas y deja rastro de cada decisión.",
+  problema: "La tesorería compara coberturas en hojas de cálculo: sin riesgo de cola, sin límites por contraparte y sin bitácora.",
+  solucion: "Un motor que simula escenarios, busca la mezcla dentro de la política y exige aprobación humana.",
+  icp: "Tesorería corporativa o intermediario autorizado con exposición USD/MXN recurrente", comprador: "Director de tesorería o de riesgos",
+  unidad: "Licencia del motor por institución", tam: 600, geo: "México; luego Colombia y Perú",
+  alternativas: "Hoja de cálculo, cotización de un solo banco", competidores: "Software de tesorería, mesas de derivados, consultoras de riesgo",
+  integraciones: "API autenticada, tipo de cambio FIX de Banxico (sin conectar), archivo CSV", datos: "Operaciones del cliente bajo su control; demo con datos sintéticos",
+  cambio: "Política de riesgo e historial de decisiones auditadas",
+  fm: { idea: "Poner precio a la incertidumbre cambiaria de una factura", producto: "Escenarios, mezcla óptima, agentes, backtest y API",
+    dist: "Tesorerías e instituciones autorizadas", ingresos: "Licencia del motor y servicios de integración", contratacion: "Quant de riesgo y especialista en cumplimiento",
+    fundraising: "Datos de mercado, validación independiente y seguridad", pmf: "Uso antes de cada operación relevante", escala: "Más divisas e instituciones",
+    canal2: "Intermediarios autorizados (propuesta)", canal3: "Backtest con datos del cliente", canal4: "Integración con ERP",
+    metricas: ["Error de cobertura", "CVaR residual", "Costo por unidad protegida", "Renovación"], retencion: "Instituciones que renuevan la licencia" },
+  phone: { app: "Medallion LATAM", campos: [["Exposición", "USD 1,000,000"], ["Plazo", "60 días"], ["Referencia", "19.60 (ejemplo)"], ["Política", "Máximo 80% OTC"]],
+    final: "Propuesta lista para aprobación humana (simulado)" },
+  ag: [["Ingesta actuarial", "Valida la operación y su evidencia", "Factura, monto y fecha", "USD 1,000,000 a 60 días, con evidencia (DEMO)", "Lectura"],
+    ["Regímenes", "Estima el estado del mercado", "Rendimientos pasados", "Probabilidades: estable, volátil, estrés (DEMO)", "Cálculo"],
+    ["Sensor geopolítico", "Clasifica eventos sin emitir órdenes", "Texto del evento", "Arancel: escenario más volátil (DEMO)", "Lectura"],
+    ["Estructurador", "Busca la mezcla dentro de la política", "Escenarios y límites", "80% forward y 20% futuros (DEMO)", "Cálculo"],
+    ["Ciberdefensa", "Revisa huella, cuenta y MFA", "Orden propuesta", "Huella coincide, cuenta verificada (DEMO)", "Lectura"],
+    ["Árbitro de riesgo", "Aplica reglas y puede rechazar", "Todo lo anterior", "Cumple límites, espera aprobación", "Solo valida"]],
+  validador: "Límites de cobertura, margen, prima y contraparte, más integridad de la orden", gate: "Una persona con permiso aprueba; el motor no ejecuta",
+  eco: { arpa: 3500, cac: 26000, margen: 0.76, churn: 0.015, lp: 0.15, pc: 0.3, c12: 3, c24: 9 },
+};
