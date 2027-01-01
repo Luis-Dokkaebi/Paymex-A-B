@@ -31,7 +31,7 @@ Errores: `400` JSON roto, `401` llave, `413` más de 4 KB, `422` campos no váli
 | POST | `/api/quote` | Análisis más `source`: `motor-a` o `local` |
 | GET | `/api/providers` | Proveedores conectados. Hoy `connected: 0` |
 | POST | `/api/contact` | `{ contact: { name, company, email, consent }, operation }`. `503` si no hay destino |
-| GET | `/api/health` | Qué integraciones están configuradas |
+| GET | `/api/health` | Qué integraciones están configuradas. Con `?motor=1` consulta al motor A y devuelve `engine: motor-a` o `local` |
 
 ## Conectar un proveedor autorizado
 
