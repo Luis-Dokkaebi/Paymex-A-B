@@ -22,9 +22,7 @@ export default function Page() {
         <p className="mt-4 text-sm" style={{ color: "var(--mut)" }}>Hoy ambos son simulación. Todavía no hay un proveedor financiero conectado.</p>
       </section>
 
-      <Strategy />
-
-      <section id="problema" className="wrap mt-24 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="t-problema">
+      <section id="problema" className="wrap mt-20 grid gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="t-problema">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <h2 id="t-problema" className={big}>Vendiste bien. El dólar se comió tu margen.</h2>
           <p className="mt-5 text-xl font-semibold leading-snug">Nadie lo llama pérdida. Le dicen “así estuvo el dólar”.</p>
@@ -37,6 +35,8 @@ export default function Page() {
         </div>
         <Exposure />
       </section>
+
+      <Strategy />
 
       <section className="mt-28 py-20" style={{ background: "var(--ink)", color: "#fff" }} aria-labelledby="t-ventaja">
         <div className="wrap">
