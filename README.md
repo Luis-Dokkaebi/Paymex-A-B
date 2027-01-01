@@ -37,8 +37,9 @@ Cada app es un proyecto de Vercel aparte, con sus propias variables y secretos:
 npm run sync
 cd apps/paymex-a && npx vercel deploy --prod   # proyecto paymex-a
 cd apps/paymex-b && npx vercel deploy --prod   # proyecto paymex-b
-cd apps/paymex-c && npx vercel deploy --prod   # proyecto paymex-c
 ```
+
+El sitio C está conectado a GitHub: cada cambio en `main` se publica solo y cada push a otra rama crea una vista previa. No lo publiques desde `apps/paymex-c` con el CLI: su carpeta raíz ya está configurada en Vercel.
 
 `ENGINE_API_KEY` debe tener el mismo valor en A y B. Las demás variables están en cada `.env.example`.
 
