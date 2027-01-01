@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const src = join(root, "shared");
-const apps = ["paymex-a", "paymex-b"];
+const apps = ["paymex-a", "paymex-b", "paymex-c"];
 const walk = (d) =>
   existsSync(d)
     ? readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))
