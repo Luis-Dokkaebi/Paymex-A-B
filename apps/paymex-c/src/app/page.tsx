@@ -70,6 +70,28 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="mt-24 py-16 sm:py-20" style={{ background: "var(--sunken)" }} aria-labelledby="motor">
+        <div className="wrap grid gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+          <div>
+            <h2 id="motor" className="h2">Por qué un motor de riesgo cambiario</h2>
+            <ul className="mt-6 grid justify-items-start gap-1">
+              <li><a className="link inline-flex min-h-[40px] items-center font-semibold" href="https://paymex-a.vercel.app">Ver el motor</a></li>
+              <li><a className="link inline-flex min-h-[40px] items-center font-semibold" href="https://paymex-b.vercel.app/simular">Simular una operación</a></li>
+            </ul>
+            <p className="mt-4 max-w-[36ch] text-sm" style={{ color: "var(--mut)" }}>Hoy ambos son simulación. Todavía no hay un proveedor financiero conectado.</p>
+          </div>
+          <div className="grid max-w-[64ch] gap-5 text-lg leading-relaxed">
+            <p className="text-[clamp(1.25rem,2.2vw,1.6rem)] font-semibold leading-[1.4]">Gerry, uno de los grandes beneficios de desarrollar un motor de riesgo cambiario dentro de Pay Mex Safe es que podemos convertir la volatilidad del tipo de cambio en un riesgo medible, cuantificable y gestionable.</p>
+            <p>Hoy muchos importadores y exportadores absorben pérdidas cambiarias durante los 30, 60 o 90 días que esperan recibir o liquidar sus operaciones. Nuestro motor permitiría anticipar escenarios, calcular pérdidas potenciales, evaluar probabilidades y comparar estrategias de cobertura mediante teoría de juegos, modelos estocásticos y optimización cuantitativa.</p>
+            <p>Esto nos permite ofrecer protección cambiaria a través de proveedores financieros habilitados, sin necesitar una tesorería propia en la primera etapa. Además, podemos generar ingresos mediante servicios de análisis, gestión de exposición y coordinación de coberturas.</p>
+            <p>La ventaja estratégica es que no dependemos de acertar si el dólar sube o baja: buscamos determinar cuánto riesgo existe, cuánto cuesta transferirlo y cuál es la alternativa más eficiente para cada operación.</p>
+            <p>En otras palabras, Pay Mex Safe puede transformar una pérdida que hoy muchas empresas consideran inevitable en un riesgo que se puede medir, administrar y proteger. Y construir sobre esa infraestructura una plataforma financiera escalable internacionalmente.</p>
+          </div>
+        </div>
+      </section>
+
+      <Revenue />
+
       <section className="wrap mt-24" aria-label="Narrativa ejecutiva">
         <blockquote className="max-w-[58ch] text-[clamp(1.25rem,2.2vw,1.6rem)] leading-[1.45]">
           <p>Pay Mex no parte de una idea sin contacto con el mercado. Existe una base reportada de 52 usuarios/clientes activos validados manualmente y USD 200,000 pagados durante seis meses.</p>
@@ -77,8 +99,6 @@ export default function Page() {
           <p className="mt-5 font-semibold">El objetivo no es inflar métricas, sino demostrar qué segmento compra, por qué permanece y qué canal permite adquirirlo de manera rentable.</p>
         </blockquote>
       </section>
-
-      <Revenue />
 
       <section className="wrap my-24" aria-labelledby="hitos">
         <div className="flex flex-wrap items-end justify-between gap-4">
