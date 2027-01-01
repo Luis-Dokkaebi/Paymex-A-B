@@ -1,0 +1,29 @@
+@import "tailwindcss";
+@import "../shared/ui/base.css";
+
+/* Claro único. La acción es negra como el logotipo; el verde solo significa protección. */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --sunken: #eff3f2;
+  --input: #ffffff;
+  --ink: #0c1512;
+  --mut: #52605a;
+  --line: #dde4e1;
+  --strong: #aab7b1;
+  --act: #0c1512;
+  --on-act: #ffffff;
+  --good: #0b7a4b;
+  --warn: #b8690a;
+  --bad: #c4321f;
+  --bad-ink: #ab2716;
+  --bare: #6b7a74;
+  --tip: #0c1512;
+  --on-tip: #ffffff;
+}
+
+/* Hueco perdido (rojo) y exceso que paga la protección (verde): trama, para no depender solo del color. */
+.gap-lost { background: repeating-linear-gradient(135deg, var(--bad) 0 2px, transparent 2px 7px); }
+.gap-paid { background: repeating-linear-gradient(135deg, var(--good) 0 2px, transparent 2px 7px); }
+.key { width: 1.1rem; height: 0.75rem; display: inline-block; border-radius: 2px; flex: none; }

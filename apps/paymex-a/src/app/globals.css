@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "../shared/ui/base.css";
+
+/* Oscuro único: es un panel de operación. El azul es acción; verde, ámbar y rojo solo significan estado. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #101827;
+  --sunken: #1a2539;
+  --input: #0b1220;
+  --ink: #e8edf6;
+  --mut: #9aa8c0;
+  --line: #1e2a3f;
+  --strong: #34435e;
+  --act: #5e9bff;
+  --on-act: #07101f;
+  --good: #2bb580;
+  --warn: #e0a030;
+  --bad: #ef6a5b;
+  --bad-ink: #ff9286;
+  --s1: #4c8df6;
+  --s2: #d9822b;
+  --s3: #9b7bea;
+  --bare: #aab6ca;
+  --tip: #e8edf6;
+  --on-tip: #0b1220;
+}

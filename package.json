@@ -1,0 +1,12 @@
+{
+  "name": "paymex-a-b",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "test": "node scripts/sync.mjs --check && vitest run",
+    "build": "npm run sync && npm --prefix apps/paymex-a run build && npm --prefix apps/paymex-b run build"
+  },
+  "devDependencies": { "vitest": "^3.2.4", "typescript": "~5.9.3" }
+}
