@@ -1,12 +1,12 @@
 # Paymex A-B
 
-Dos productos sobre riesgo cambiario, construidos desde el documento maestro «Incisos A y B», y el roadmap de crecimiento de Pay Mex Safe.
+Dos productos sobre riesgo cambiario, construidos desde el documento maestro «Incisos A y B», y el sitio de Pay Mex Safe.
 
 | | Producto | Carpeta | Sitio |
 |---|---|---|---|
 | **A** | Medallion LATAM Engine: motor cuantitativo, agentes, ciberdefensa y API | `apps/paymex-a` | https://paymex-a.vercel.app |
 | **B** | Pay Mex Risk & Treasury: simulador comercial para importadores y exportadores | `apps/paymex-b` | https://paymex-b.vercel.app |
-| **C** | Pay Mex Safe, roadmap de crecimiento: tracción, canales, CAC y retención | `apps/paymex-c` | https://paymex-c.vercel.app |
+| **C** | Pay Mex Safe: pitch, FX Shield (cinco pasos), modelo, tracción, canales y retención | `apps/paymex-c` | https://paymex-c.vercel.app |
 
 Todo es simulación. Ningún sitio custodia fondos, emite pólizas, ejecuta órdenes ni ofrece cotizaciones contractuales. No hay proveedores financieros conectados.
 
@@ -16,6 +16,7 @@ Todo es simulación. Ningún sitio custodia fondos, emite pólizas, ejecuta órd
 - `apps/*/src/shared/`: copia de `shared/`, para que cada proyecto de Vercel sea autocontenido. **No la edites**: cambia `shared/` y corre `npm run sync`. `npm test` falla si difieren.
 - `tests/`: pruebas de cálculo, agentes, seguridad y puente entre B y A.
 - `apps/paymex-c/src/lib/metrics.ts`: datos reportados, su fuente y fecha, supuestos y objetivos del sitio C. Edita ahí.
+- `docs/FX-SHIELD.md`: flujo, esquema de datos, variables y pendientes del sitio C.
 - `docs/API.md`: las dos API y el contrato para conectar un proveedor.
 - `apps/paymex-{a,b}/public/n4/venture-n4.js`: copia exacta de `Luis-Dokkaebi/Pay-Mex-deep-supplier` → `n4/venture-n4.js`. Las ventures 21A y 21B se registran en tiempo de ejecución desde `src/lib/venture.ts`. C no lo incluye: el módulo proyecta ARR y LTV, y el documento de C lo prohíbe sin datos verificados.
 

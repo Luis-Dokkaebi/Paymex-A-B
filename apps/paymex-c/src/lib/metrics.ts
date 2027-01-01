@@ -1,5 +1,5 @@
 /** Origen de cada cifra. La interfaz nunca muestra un número sin su origen. */
-export type Kind = "reportado" | "calculo" | "simulado" | "objetivo" | "medir" | "validacion";
+export type Kind = "reportado" | "calculo" | "simulado" | "objetivo" | "medir" | "validacion" | "capturado" | "modelo" | "cotizacion" | "verificado";
 
 export const KIND_LABEL: Record<Kind, string> = {
   reportado: "Dato reportado",
@@ -8,6 +8,10 @@ export const KIND_LABEL: Record<Kind, string> = {
   objetivo: "Objetivo",
   medir: "Por medir",
   validacion: "En validación",
+  capturado: "Capturado por ti",
+  modelo: "Modelo cuantitativo",
+  cotizacion: "Cotización de proveedor",
+  verificado: "Dato verificado",
 };
 
 /** Único lugar donde viven los datos reportados. Cambia aquí el valor, la fuente y la fecha. */
@@ -91,4 +95,13 @@ export const ARR_EXCLUDES = [
   "Capital de clientes o proveedores",
   "Primas que pertenecen a terceros",
   "Ingresos no contratados o no cobrados, según la política contable",
+];
+
+/** Huecos de información que bloquean cada métrica. */
+export const GAPS: { name: string; kind: Kind; state: string; need: string; href: string }[] = [
+  { name: "CAC histórico", kind: "medir", state: "No calculado", need: "Falta el desglose de costes de adquisición.", href: "/canales#cac" },
+  { name: "Retención histórica", kind: "medir", state: "Por medir con cohortes", need: "Faltan fechas de primer pago y cancelación.", href: "/retencion#cohortes" },
+  { name: "ARR recurrente", kind: "medir", state: "Por conciliar y verificar", need: "Falta separar suscripciones de proyectos.", href: "/traccion#arr" },
+  { name: "Product-market fit", kind: "validacion", state: "Hipótesis abierta", need: "Falta uso repetido, renovación y referencias.", href: "/retencion#pmf" },
+  { name: "Product-channel fit", kind: "validacion", state: "Hipótesis abierta", need: "Falta saber de dónde llegó cada cliente.", href: "/canales" },
 ];

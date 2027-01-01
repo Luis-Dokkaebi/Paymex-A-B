@@ -8,10 +8,10 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variabl
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://paymex-c.vercel.app"),
-  title: { default: "Pay Mex Safe · Roadmap de crecimiento", template: "%s · Pay Mex Safe" },
-  description: "Tracción reportada, cálculos derivados y lo que falta medir: ajuste producto-mercado, canales, CAC y retención.",
+  title: { default: "Pay Mex Safe · FX Shield", template: "%s · Pay Mex Safe" },
+  description: "Mide cuánto puede perder tu margen mientras esperas un cobro internacional y compara alternativas de cobertura.",
   robots: { index: false },
-  openGraph: { title: "Pay Mex Safe · Roadmap de crecimiento", description: "Lo reportado, lo calculado y lo que falta medir.", locale: "es_MX", type: "website" },
+  openGraph: { title: "Pay Mex Safe · FX Shield", description: "Convierte la volatilidad del dólar en un riesgo que se mide, se compara y se transfiere.", locale: "es_MX", type: "website" },
 };
 export const viewport: Viewport = { themeColor: "#ffffff" };
 

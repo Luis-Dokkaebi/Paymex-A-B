@@ -22,7 +22,7 @@ describe("cifras del documento", () => {
   });
   it("los escenarios de CAC son 500, 1,000 y 2,000", () => expect(ASSUMED.cac.map((c) => c.cac)).toEqual([500, 1000, 2000]));
   it("hay una etiqueta por cada origen y ningún resultado de PMF", () => {
-    expect(Object.keys(KIND_LABEL)).toHaveLength(6);
+    expect(Object.keys(KIND_LABEL)).toHaveLength(10);
     PMF.forEach((p) => expect(Object.keys(p)).toEqual(["name", "formula", "target"]));
     expect(REPORTED.caveat).toMatch(/sujetos a conciliación/);
   });
